@@ -3,6 +3,7 @@
 # 🚀 Discord Webhook Sender PRO
 
 [![Made with Love](https://img.shields.io/badge/Made%20with-❤️-red.svg)](https://github.com/golft)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/6959ceff87f16e95dc0590e7/deploy-status)](https://app.netlify.com/sites/dishooksend/deploys)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -13,7 +14,7 @@
 
 *เครื่องมือส่ง Discord Webhook แบบมืออาชีพพร้อม Rich Embed*
 
-[🌐 English](#english) | [🇹🇭 ภาษาไทย](#thai)
+[🌐 English](#english) | [🇹🇭 ภาษาไทย](#thai) | [🚀 Deploy](#deploy)
 
 ---
 
@@ -111,6 +112,49 @@ DiscordWebhook-sender/
    - Edit Channel → Integrations → Webhooks
    - Create a new webhook or copy existing URL
    - Paste it into the application
+
+### <a name="deploy"></a>🚀 Deploy to Netlify
+
+This project is ready to deploy on Netlify with zero configuration!
+
+#### One-Click Deploy
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/KCCHDEV/DiscordWebhook-sender)
+
+#### Manual Deploy
+
+1. **Fork this repository** to your GitHub account
+
+2. **Connect to Netlify**
+   - Go to [Netlify](https://app.netlify.com/)
+   - Click "Add new site" → "Import an existing project"
+   - Choose "Deploy with GitHub"
+   - Select your forked repository
+
+3. **Configure Build Settings**
+   - Build command: *Leave empty* (no build needed)
+   - Publish directory: `.` (root directory)
+   - The `netlify.toml` file will handle the rest automatically
+
+4. **Deploy!**
+   - Click "Deploy site"
+   - Your site will be live in seconds!
+
+#### Configuration
+
+The project includes a `netlify.toml` file with:
+- ✅ Node.js 20 (LTS) configuration
+- ✅ Automatic routing for SPA
+- ✅ Security headers
+- ✅ Cache optimization for static assets
+- ✅ No build process required (pure static site)
+
+#### Custom Domain (Optional)
+
+After deployment, you can add a custom domain:
+1. Go to Site settings → Domain management
+2. Add your custom domain
+3. Configure DNS settings as instructed
 
 #### Usage
 
@@ -293,6 +337,49 @@ DiscordWebhook-sender/
    - แก้ไขช่อง → Integrations → Webhooks
    - สร้าง webhook ใหม่หรือคัดลอก URL ที่มีอยู่
    - วางลงในแอปพลิเคชัน
+
+### 🚀 Deploy บน Netlify
+
+โปรเจคนี้พร้อม deploy บน Netlify โดยไม่ต้องตั้งค่าอะไรเลย!
+
+#### Deploy แบบคลิกเดียว
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/KCCHDEV/DiscordWebhook-sender)
+
+#### Deploy แบบ Manual
+
+1. **Fork repository นี้** ไปยัง GitHub account ของคุณ
+
+2. **เชื่อมต่อกับ Netlify**
+   - ไปที่ [Netlify](https://app.netlify.com/)
+   - คลิก "Add new site" → "Import an existing project"
+   - เลือก "Deploy with GitHub"
+   - เลือก repository ที่ fork ไว้
+
+3. **ตั้งค่า Build Settings**
+   - Build command: *เว้นว่าง* (ไม่ต้อง build)
+   - Publish directory: `.` (โฟลเดอร์ root)
+   - ไฟล์ `netlify.toml` จะจัดการส่วนที่เหลือโดยอัตโนมัติ
+
+4. **Deploy!**
+   - คลิก "Deploy site"
+   - เว็บไซต์จะทำงานภายในไม่กี่วินาที!
+
+#### การตั้งค่า
+
+โปรเจคมีไฟล์ `netlify.toml` ที่รวม:
+- ✅ การตั้งค่า Node.js 20 (LTS)
+- ✅ Routing อัตโนมัติสำหรับ SPA
+- ✅ Security headers
+- ✅ Cache optimization สำหรับ static assets
+- ✅ ไม่ต้องมีขั้นตอน build (เว็บไซต์แบบ static)
+
+#### Custom Domain (ไม่บังคับ)
+
+หลัง deploy คุณสามารถเพิ่ม custom domain:
+1. ไปที่ Site settings → Domain management
+2. เพิ่ม custom domain ของคุณ
+3. ตั้งค่า DNS ตามคำแนะนำ
 
 #### วิธีใช้งาน
 
