@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#5865F2">
+    <meta name="description" content="Professional Discord Webhook Sender with embed support">
+    <title>Discord Webhook Sender V2</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Drawer Backdrop -->
+        <div id="drawer-backdrop" class="drawer-backdrop"></div>
+        
+        <!-- Sidebar / Template Manager (Drawer style) -->
+        <aside id="template-drawer" class="template-drawer glasseffect">
+            <div class="drawer-header">
+                <h2><i class="fa-solid fa-save"></i> <span data-i18n="templates">Templates</span></h2>
+                <button id="close-drawer-btn" class="btn icon-only"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="drawer-content">
+                <div class="form-group">
+                    <input type="text" id="template-name-input" data-i18n-placeholder="templateName" placeholder="Template Name">
+                    <button id="save-template-btn" class="btn primary full-width">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="saveCurrentState">Save Current State</span>
+                    </button>
+                </div>
+                <div class="section-divider"><span data-i18n="savedTemplates">Saved Templates</span></div>
+                <div id="template-list" class="template-list">
+                    <!-- Template items injected here -->
+                    <div class="empty-state" data-i18n="noTemplates">No templates saved.</div>
+                </div>
+            </div>
+        </aside>
+
+        <header class="app-header">
+            <button id="menu-toggle" class="btn icon-only secondary mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fa-brands fa-discord"></i>
+                <h1>Webhook Sender <span class="badge">PRO</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="language-toggle" class="btn secondary" title="Switch Language">
+                    <i class="fa-solid fa-language"></i> <span id="lang-text">EN</span>
+                </button>
+                <button id="open-templates-btn" class="btn secondary">
+                    <i class="fa-solid fa-folder-open"></i> <span data-i18n="templates">Templates</span>
+                </button>
+                <button id="reset-btn" class="btn secondary">
+                    <i class="fa-solid fa-rotate-right"></i> <span data-i18n="reset">Reset</span>
+                </button>
+                <button id="send-btn" class="btn primary">
+                    <i class="fa-solid fa-paper-plane"></i> <span data-i18n="send">Send Webhook</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Editor Panel -->
+            <section class="editor-panel">
+                <!-- Global Config -->
+                <div class="card glasseffect">
+                    <h2 data-i18n="configuration">Configuration</h2>
+                    <div class="form-group">
+                        <label for="webhook-url" data-i18n="webhookUrl">Webhook URL <span class="required">*</span></label>
+                        <input type="password" id="webhook-url" data-i18n-placeholder="webhookUrlPlaceholder" placeholder="https://discord.com/api/webhooks/..."
+                            autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Message Content -->
+                <div class="card glasseffect">
+                    <h2 data-i18n="messageContent">Message Content</h2>
+                    <div class="form-group">
+                        <label for="content" data-i18n="content">Content</label>
+                        <textarea id="content" rows="3"
+                            data-i18n-placeholder="contentPlaceholder" placeholder="Message content (up to 2000 characters)"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username" data-i18n="usernameOverride">Username Override</label>
+                            <input type="text" id="username" data-i18n-placeholder="usernamePlaceholder" placeholder="Bot Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="avatar-url" data-i18n="avatarUrl">Avatar URL</label>
+                            <input type="text" id="avatar-url" data-i18n-placeholder="avatarUrlPlaceholder" placeholder="https://...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embeds Container -->
+                <div id="embeds-container">
+                    <!-- Embed cards will be dynamically injected here -->
+                </div>
+
+                <div class="add-embed-wrapper">
+                    <button id="add-embed-btn" class="btn dashed full-width">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="addEmbed">Add Embed</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Preview Panel -->
+            <section class="preview-panel">
+                <div class="sticky-preview">
+                    <h2 data-i18n="livePreview">Live Preview</h2>
+                    <div class="discord-preview-container glasseffect">
+                        <div class="discord-message">
+                            <!-- Avatar -->
+                            <div class="discord-avatar">
+                                <img id="preview-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">
+                            </div>
+
+                            <!-- Message Content -->
+                            <div class="discord-content-wrapper">
+                                <!-- Header -->
+                                <div class="discord-header">
+                                    <span id="preview-username" class="discord-username">Spidey Bot</span>
+                                    <span class="discord-bot-tag">BOT</span>
+                                    <span class="discord-timestamp">Today at 12:00 PM</span>
+                                </div>
+
+                                <!-- Text Content -->
+                                <div id="preview-content" class="discord-text-content">
+                                    Hello world!
+                                </div>
+
+                                <!-- Embeds Container -->
+                                <div id="preview-embeds-container" class="preview-embeds-list">
+                                    <!-- Dynamic Embed Previews -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+    <!-- Templates for JS to clone -->
+    <template id="embed-form-template">
+        <div class="card glasseffect embed-card" data-id="{{id}}">
+            <div class="card-header-toggle" onclick="toggleEmbedBody(this)">
+                <div class="header-left">
+                    <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    <h3>Embed {{number}}</h3>
+                </div>
+                <button class="btn icon-only danger delete-embed-btn" title="Remove Embed">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+
+            <div class="embed-body">
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" class="embed-color-picker" value="#5865F2">
+                        <input type="text" class="embed-color-input" value="#5865F2" placeholder="#5865F2">
+                        <div class="quick-colors">
+                            <div class="color-swatch" style="background:#5865F2" data-color="#5865F2" title="Blurple">
+                            </div>
+                            <div class="color-swatch" style="background:#ED4245" data-color="#ED4245" title="Red"></div>
+                            <div class="color-swatch" style="background:#57F287" data-color="#57F287" title="Green">
+                            </div>
+                            <div class="color-swatch" style="background:#FEE75C" data-color="#FEE75C" title="Yellow">
+                            </div>
+                            <div class="color-swatch" style="background:#EB459E" data-color="#EB459E" title="Fuchsia">
+                            </div>
+                            <div class="color-swatch" style="background:#FFFFFF" data-color="#FFFFFF" title="White">
+                            </div>
+                            <div class="color-swatch" style="background:#000000" data-color="#000000" title="Black">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Author</label>
+                    <div class="form-row">
+                        <input type="text" class="embed-author-name" placeholder="Author Name">
+                        <input type="text" class="embed-author-url" placeholder="Author URL">
+                    </div>
+                    <input type="text" class="embed-author-icon mt-10" placeholder="Author Icon URL">
+                </div>
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" class="embed-title" placeholder="Title">
+                    <input type="text" class="embed-url mt-10" placeholder="Title URL">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="embed-description" rows="3" placeholder="Embed Description"></textarea>
+                </div>
+
+                <div class="section-divider"><span>Fields</span></div>
+                <div class="fields-container">
+                    <!-- Fields injected here -->
+                </div>
+                <button class="btn small dashed full-width add-field-btn">
+                    <i class="fa-solid fa-plus"></i> Add Field
+                </button>
+
+                <div class="section-divider"><span>Images</span></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Thumbnail URL</label>
+                        <input type="text" class="embed-thumbnail" placeholder="Top Right Thumbnail">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="text" class="embed-image" placeholder="Bottom Big Image">
+                    </div>
+                </div>
+
+                <div class="section-divider"><span>Footer</span></div>
+                <div class="form-group">
+                    <div class="form-row">
+                        <input type="text" class="embed-footer-text" placeholder="Footer Text">
+                        <input type="text" class="embed-footer-icon" placeholder="Footer Icon URL">
+                    </div>
+                    <div class="form-row mt-10" style="align-items: center;">
+                        <input type="datetime-local" class="embed-timestamp">
+                        <label style="margin:0; display:flex; align-items:center;">
+                            <input type="checkbox" class="embed-timestamp-now" style="width:auto; margin-right:5px;">
+                            Set to Now
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Load modules in order -->
+    <script src="js/config/i18n.js"></script>
+    <script src="js/utils/state.js"></script>
+    <script src="js/utils/ui.js"></script>
+    <script src="js/services/webhook.js"></script>
+    <script src="js/components/preview.js"></script>
+    <script src="js/components/embedEditor.js"></script>
+    <script src="js/components/templateManager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
